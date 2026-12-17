@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CodeQuest – Learn to Code by Playing</title>
+<meta name="claude:search" content="CodeQuest is a neon arcade-style browser game that teaches programming. You type real JavaScript to steer a glowing robot through grid mazes, learning sequences, loops, while-loops and if-statements across six levels. Synthwave look with particles and sound. Similar to Lightbot or Code.org.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--cy:#00e5ff;--pk:#ff2bd6;--vi:#7c4dff;--gold:#ffd54a;--ok:#39ff9c;--bad:#ff4d6d;--ink:#e9ecff;--mut:#9aa3d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#070a18;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 15% 0,#5b2bff66,transparent),radial-gradient(45% 40% at 95% 8%,#00e5ff40,transparent),radial-gradient(60% 45% at 50% 110%,#ff2bd640,transparent),#070a18}
+body::after{content:"";position:fixed;left:-50%;right:-50%;bottom:0;height:55vh;z-index:-1;pointer-events:none;background:linear-gradient(#00e5ff30 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#00e5ff30 1px,transparent 1px) 0 0/56px 56px;transform:perspective(380px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:g 2.2s linear infinite}
+@keyframes g{to{background-position:0 56px,0 0}}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h1{margin:0;font:900 clamp(1.7rem,5vw,2.5rem)/1 Orbitron,system-ui,sans-serif;letter-spacing:.04em;background:linear-gradient(90deg,var(--cy),var(--vi),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #7c4dff99)}
+.tag{font:600 .7rem Orbitron,sans-serif;color:var(--mut);letter-spacing:.3em;margin-top:6px}
+.dots{display:flex;gap:8px;flex-wrap:wrap}
+.dot{min-width:46px;height:46px;border-radius:12px;border:1.5px solid #7c4dff66;background:#12163a99;color:var(--ink);font:800 .95rem Orbitron,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:.2s}
+.dot:hover:not(.lock){transform:translateY(-2px);border-color:var(--cy)}
+.dot.cur{border-color:var(--cy);box-shadow:0 0 16px #00e5ff88,inset 0 0 12px #00e5ff33;color:var(--cy)}
+.dot.done{color:var(--gold);font-size:.7rem}
+.dot.lock{opacity:.35;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:linear-gradient(160deg,#171c4acc,#0c1030cc);border:1px solid #7c4dff55;border-radius:18px;padding:16px;backdrop-filter:blur(10px);box-shadow:0 0 0 1px #00e5ff14,0 10px 40px #0008,0 0 30px #7c4dff22}
+.badge{display:inline-block;font:700 .68rem Orbitron,sans-serif;letter-spacing:.2em;color:#06091c;background:linear-gradient(90deg,var(--cy),var(--ok));padding:3px 10px;border-radius:99px}
+h2{margin:8px 0 4px;font:800 1.2rem Orbitron,sans-serif;color:#fff;text-shadow:0 0 12px var(--cy)}
+.lesson{margin:0 0 12px;color:var(--mut)}
+.stage{border-radius:14px;padding:3px;background:linear-gradient(135deg,var(--cy),var(--vi),var(--pk));box-shadow:0 0 28px #7c4dff66}
+canvas{display:block;width:100%;border-radius:12px;background:#050818}
+.api{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.api span{font:600 .8rem "JetBrains Mono",ui-monospace,Menlo,monospace;color:var(--cy);background:#00e5ff14;border:1px solid #00e5ff44;padding:3px 9px;border-radius:8px}
+.ed{border-radius:12px;overflow:hidden;border:1px solid #00e5ff44;box-shadow:0 0 20px #00e5ff22}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0a0d26;font:600 .75rem "JetBrains Mono",monospace;color:var(--mut)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--bad)}.bar i:nth-child(2){background:var(--gold)}.bar i:nth-child(3){background:var(--ok)}.bar b{margin-left:8px;font-weight:600}
+textarea{display:block;width:100%;height:210px;resize:vertical;border:0;background:#050818;color:#c9f4ff;padding:12px;font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,monospace;tab-size:2;caret-color:var(--pk)}
+textarea:focus{outline:none}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.b{border:1px solid #7c4dff66;border-radius:12px;padding:11px 16px;font:700 .85rem Orbitron,sans-serif;letter-spacing:.06em;cursor:pointer;background:#12163a;color:var(--ink);transition:.15s}
+.b:hover{border-color:var(--cy);transform:translateY(-1px)}
+.b:disabled{opacity:.5;cursor:default;transform:none}
+.run{flex:1;min-width:120px;border:0;color:#06091c;background:linear-gradient(90deg,var(--cy),var(--ok));box-shadow:0 0 22px #00e5ff99;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 34px #39ff9ccc}}
+.next{border:0;color:#fff;background:linear-gradient(90deg,var(--vi),var(--pk));box-shadow:0 0 22px #ff2bd699}
+#msg{min-height:3.4em;margin-top:12px;font-weight:600}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.stars{display:inline-block;font-size:1.9rem;letter-spacing:6px;color:var(--gold);text-shadow:0 0 16px var(--gold)}
+.stars span{display:inline-block;animation:pop .5s both}.stars span:nth-child(2){animation-delay:.18s}.stars span:nth-child(3){animation-delay:.36s}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}
+#hint{display:none;margin-top:8px;color:var(--mut)}
+pre{margin:6px 0 0;background:#050818;border:1px dashed #ff2bd666;color:#ffd1f7;padding:10px;border-radius:10px;overflow-x:auto;font:13px "JetBrains Mono",monospace}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>CODEQUEST</h1><div class="tag">LEARN TO CODE · LEVEL UP</div></div>
+<div class="dots" id="dots"></div>
+</header>
+<div class="grid">
+<section class="card">
+<span class="badge" id="badge"></span>
+<h2 id="title"></h2>
+<p class="lesson" id="lesson"></p>
+<div class="stage"><canvas id="cv"></canvas></div>
+<div class="api" id="api"></div>
+</section>
+<section class="card">
+<div class="ed"><div class="bar"><i></i><i></i><i></i><b>robot.js</b></div>
+<textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+<div class="row">
+<button class="b run" id="run">▶ RUN CODE</button>
+<button class="b" id="reset">↺ RESET</button>
+<button class="b" id="hbtn">💡 HINT</button>
+<button class="b next" id="next" style="display:none">NEXT LEVEL →</button>
+</div>
+<div id="msg"></div>
+<div id="hint"></div>
+</section>
+</div>
+</main>
+<script>
+const DX=[0,1,0,-1],DY=[-1,0,1,0];
+const CH={move:"move()",tl:"turnLeft()",tr:"turnRight()",wa:"wallAhead()",ag:"atGoal()"};
+const LV=[
+{t:"Sequences",lesson:"A program is a list of instructions that run one after another, top to bottom. Guide the robot to the star.",map:["######","S....G","######"],dir:1,par:5,api:["move"],start:"// One command per line\nmove();\n",hint:"move();\nmove();\nmove();\nmove();\nmove();"},
+{t:"Turning",lesson:"Robots can rotate. Combine move() and turns to follow the path.",map:["S..#","##.#","#..G"],dir:1,par:7,api:["move","tl","tr"],start:"",hint:"move();\nmove();\nturnRight();\nmove();\nmove();\nturnLeft();\nmove();"},
+{t:"Loops",lesson:"Repeating yourself is boring. A for loop runs code many times. Finish in 3 lines or fewer for max stars!",map:["##########","S........G","##########"],dir:1,par:3,api:["move"],start:"// for (let i = 0; i < 3; i++) { ... }\n// runs the block 3 times\n",hint:"for (let i = 0; i < 9; i++) {\n  move();\n}"},
+{t:"Pattern Loops",lesson:"A loop can repeat a whole pattern. Spot the pattern in the staircase.",map:["S.###","#..##","##..#","###..","####G"],dir:1,par:6,api:["move","tl","tr"],start:"",hint:"for (let i = 0; i < 4; i++) {\n  move();\n  turnRight();\n  move();\n  turnLeft();\n}"},
+{t:"While Loops",lesson:"Don’t know how far the goal is? A while loop runs until a condition changes. atGoal() is true on the star.",map:["#############","S..........G#","#############"],dir:1,par:2,api:["move","ag"],start:"// while (condition) { ... }\n// ! means NOT\n",hint:"while (!atGoal()) {\n  move();\n}"},
+{t:"If Statements",lesson:"Programs make decisions. if (wallAhead()) checks for a wall. Write ONE short program that follows the whole ring.",map:["S....","G###.",".###.",".###.","....."],dir:1,par:6,api:["move","tr","wa","ag"],start:"",hint:"while (!atGoal()) {\n  if (wallAhead()) {\n    turnRight();\n  }\n  move();\n}"}
+];
+const $=id=>document.getElementById(id),cv=$("cv"),cx=cv.getContext("2d");
+let cur=0,unlocked=0,busy=false,stars=[],M,cols,rows,sx,sy,gx,gy,C=60,tgt,vis,trail=[],parts=[],shake=0,bumped=false,won=false;
+try{const s=JSON.parse(localStorage.getItem("cq2")||"{}");if(s.u>=0)unlocked=Math.min(s.u,LV.length-1);if(Array.isArray(s.s))stars=s.s}catch(e){}
+const save=()=>{try{localStorage.setItem("cq2",JSON.stringify({u:unlocked,s:stars}))}catch(e){}};
+let AC;function snd(f,d,type,v){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"square";o.frequency.value=f;g.gain.value=v||.04;g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function size(){const w=cv.clientWidth||520,dpr=Math.min(devicePixelRatio||1,2);C=w/cols;cv.width=Math.round(w*dpr);cv.height=Math.round(C*rows*dpr);cv.style.height=C*rows+"px";cx.setTransform(dpr,0,0,dpr,0,0)}
+function load(i){
+ cur=i;busy=false;won=false;bumped=false;const L=LV[i];M=L.map;rows=M.length;cols=M[0].length;
+ M.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==="S"){sx=x;sy=y}if(c==="G"){gx=x;gy=y}}));
+ tgt={x:sx,y:sy,d:L.dir,ang:L.dir*Math.PI/2};vis={...tgt};trail=[];parts=[];
+ $("badge").textContent="LEVEL "+(i+1)+" / "+LV.length;$("title").textContent=L.t;$("lesson").textContent=L.lesson;
+ $("api").innerHTML=L.api.map(k=>"<span>"+CH[k]+"</span>").join("");
+ $("code").value=L.start;$("msg").textContent="";$("hint").style.display="none";$("next").style.display="none";$("run").disabled=false;
+ size();dots();
+}
+function dots(){
+ $("dots").innerHTML="";
+ LV.forEach((_,i)=>{const b=document.createElement("button");b.className="dot"+(i===cur?" cur":"")+(i>unlocked?" lock":"")+(stars[i]?" done":"");
+  b.textContent=stars[i]?"★".repeat(stars[i]):i+1;b.onclick=()=>{if(i<=unlocked&&!busy)load(i)};$("dots").appendChild(b)});
+}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r)}
+function star(x,y,R,r,rot){cx.beginPath();for(let i=0;i<10;i++){const a=rot+i*Math.PI/5-Math.PI/2,k=i%2?r:R;cx.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}cx.closePath()}
+function frame(now){
+ requestAnimationFrame(frame);if(!M)return;
+ const k=.2;vis.x+=(tgt.x-vis.x)*k;vis.y+=(tgt.y-vis.y)*k;vis.ang+=(tgt.ang-vis.ang)*k;
+ const W=C*cols,H=C*rows;cx.clearRect(0,0,W,H);cx.save();
+ if(shake>0){cx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.88;if(shake<.5)shake=0}
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const w=M[y][x]==="#",p=C*.06;
+  if(w){cx.fillStyle="#0b0f2e";rr(x*C+p,y*C+p,C-2*p,C-2*p,C*.14);cx.fill();cx.strokeStyle="#7c4dff55";cx.lineWidth=1.5;cx.stroke();
+   cx.strokeStyle="#7c4dff22";cx.beginPath();cx.moveTo(x*C+C*.25,y*C+C*.5);cx.lineTo(x*C+C*.75,y*C+C*.5);cx.stroke()}
+  else{const g=cx.createLinearGradient(x*C,y*C,x*C+C,y*C+C);g.addColorStop(0,"#17306a");g.addColorStop(1,"#0e1c4a");cx.fillStyle=g;rr(x*C+p,y*C+p,C-2*p,C-2*p,C*.14);cx.fill();
+   cx.shadowColor="#00e5ff";cx.shadowBlur=8;cx.strokeStyle="#00e5ff88";cx.lineWidth=1.5;cx.stroke();cx.shadowBlur=0}
+ }
+ trail=trail.filter(t=>now-t.t<1100);
+ for(const t of trail){const a=1-(now-t.t)/1100;cx.fillStyle="rgba(57,255,156,"+a*.35+")";rr(t.x*C+C*.2,t.y*C+C*.2,C*.6,C*.6,C*.15);cx.fill()}
+ const pu=1+Math.sin(now/260)*.12;cx.save();cx.shadowColor="#ffd54a";cx.shadowBlur=26;cx.fillStyle="#ffd54a";star(gx*C+C/2,gy*C+C/2,C*.34*pu,C*.15*pu,now/900);cx.fill();cx.restore();
+ const px=vis.x*C+C/2,py=vis.y*C+C/2,r=C*.32;
+ cx.save();cx.translate(px,py);cx.rotate(vis.ang);
+ cx.shadowColor=bumped?"#ff4d6d":"#00e5ff";cx.shadowBlur=22;
+ const g=cx.createLinearGradient(-r,-r,r,r);g.addColorStop(0,bumped?"#ff4d6d":"#7c4dff");g.addColorStop(1,bumped?"#ff9a5c":"#00e5ff");
+ cx.fillStyle=g;rr(-r,-r,2*r,2*r,r*.5);cx.fill();cx.shadowBlur=0;
+ cx.fillStyle="#050818";rr(-r*.72,-r*.62,r*1.44,r*.62,r*.28);cx.fill();
+ cx.fillStyle="#39ff9c";cx.shadowColor="#39ff9c";cx.shadowBlur=10;cx.beginPath();cx.arc(-r*.3,-r*.31,r*.13,0,7);cx.arc(r*.3,-r*.31,r*.13,0,7);cx.fill();cx.shadowBlur=0;
+ cx.fillStyle="#fff";cx.beginPath();cx.moveTo(0,-r*1.25);cx.lineTo(r*.25,-r*.95);cx.lineTo(-r*.25,-r*.95);cx.fill();
+ cx.restore();
+ parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l-=.016;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s)}cx.globalAlpha=1;
+ cx.restore();
+}
+requestAnimationFrame(frame);
+function boom(x,y,n){const cs=["#00e5ff","#ff2bd6","#ffd54a","#39ff9c","#7c4dff"];for(let i=0;i<n;i++){const a=Math.random()*7,s=2+Math.random()*5;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,l:1,s:3+Math.random()*4,c:cs[i%5]})}}
+function sim(code){
+ let x=sx,y=sy,d=LV[cur].dir,n=0;const st=[{x,y,d}];let err=null;
+ const wall=(a,b)=>b<0||b>=rows||a<0||a>=cols||M[b][a]==="#";
+ const tick=()=>{if(++n>600)throw new Error("Too many steps. Is there an infinite loop?")};
+ const api={
+  move(){tick();const nx=x+DX[d],ny=y+DY[d];if(wall(nx,ny)){st.push({x,y,d,bump:1});throw new Error("Ouch! The robot hit a wall.")}x=nx;y=ny;st.push({x,y,d})},
+  turnLeft(){tick();d=(d+3)%4;st.push({x,y,d})},
+  turnRight(){tick();d=(d+1)%4;st.push({x,y,d})},
+  wallAhead(){tick();return wall(x+DX[d],y+DY[d])},
+  atGoal(){tick();return x===gx&&y===gy}
+ };
+ try{new Function(...Object.keys(api),code)(...Object.values(api))}catch(e){err=e.message}
+ return{st,err,ok:!err&&x===gx&&y===gy};
+}
+$("run").onclick=async()=>{
+ if(busy)return;const code=$("code").value,r=sim(code);
+ busy=true;won=false;bumped=false;$("run").disabled=true;$("msg").textContent="";$("next").style.display="none";
+ const L=LV[cur];tgt={x:sx,y:sy,d:L.dir,ang:L.dir*Math.PI/2};vis={...tgt};trail=[];
+ for(const s of r.st.slice(1)){
+  await new Promise(z=>setTimeout(z,270));
+  trail.push({x:tgt.x,y:tgt.y,t:performance.now()});
+  const dd=(s.d-tgt.d+4)%4;tgt.ang+=dd===3?-Math.PI/2:dd*Math.PI/2;tgt.d=s.d;
+  if(s.bump){bumped=true;shake=14;snd(120,.25,"sawtooth",.06);tgt.x+=DX[s.d]*.25;tgt.y+=DY[s.d]*.25}
+  else{tgt.x=s.x;tgt.y=s.y;snd(dd?520:330,.08)}
+ }
+ await new Promise(z=>setTimeout(z,300));busy=false;$("run").disabled=false;
+ const m=$("msg");
+ if(r.err){m.className="bad";m.textContent="⚠️ "+r.err;if(!bumped)snd(150,.3,"sawtooth",.05)}
+ else if(!r.ok){m.className="bad";m.textContent="The robot stopped before reaching the star. Keep going!";snd(200,.3,"triangle",.06)}
+ else{
+  const lines=code.split("\n").filter(l=>l.trim()&&!l.trim().startsWith("//")).length,p=L.par,s=lines<=p?3:lines<=p+3?2:1;
+  stars[cur]=Math.max(stars[cur]||0,s);
+  m.className="ok";m.innerHTML="LEVEL COMPLETE!<br><span class='stars'>"+"<span>★</span>".repeat(s)+"<span style='opacity:.25'>★</span>".repeat(3-s)+"</span><br><small>"+lines+" lines (3 stars = "+p+" or fewer)</small>";
+  boom(gx*C+C/2,gy*C+C/2,90);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,"triangle",.07),i*110));
+  if(cur<LV.length-1){unlocked=Math.max(unlocked,cur+1);$("next").style.display=""}
+  else m.innerHTML+="<br>You beat CodeQuest! 🏆 You now know sequences, loops, while and if.";
+  save();dots();
+ }
+};
+$("next").onclick=()=>load(cur+1);
+$("reset").onclick=()=>{if(!busy)load(cur)};
+$("hbtn").onclick=()=>{const h=$("hint");h.innerHTML="Solution idea:<pre></pre>";h.querySelector("pre").textContent=LV[cur].hint;h.style.display="block"};
+$("code").addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const t=e.target,s=t.selectionStart;t.value=t.value.slice(0,s)+"  "+t.value.slice(t.selectionEnd);t.selectionStart=t.selectionEnd=s+2}});
+addEventListener("resize",()=>{if(M)size()});
+load(Math.min(unlocked,LV.length-1));
+</script>
+</body>
+</html>
